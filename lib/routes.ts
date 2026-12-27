@@ -1,6 +1,7 @@
 import type { DestinationId } from "@/config/types";
 
 export const routeByDestination: Record<DestinationId, string> = {
+  byob: "/byob",
   home: "/",
   production: "/music",
   "engine-labs": "/software",

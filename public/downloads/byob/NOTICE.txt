@@ -1,0 +1,22 @@
+BYOB: Bring Your Own Brain — BYOB Digital
+Copyright © 2026 Campbell John Douglas, Engine Labs
+https://www.camdouglas.com/byob
+support@enginelabs.com.au
+SPDX-License-Identifier: GPL-3.0-only
+
+BYOB is free software. You may redistribute it and modify it under the
+GNU General Public License, version 3 only, as published by the Free
+Software Foundation. BYOB is distributed without any warranty, including
+the implied warranties of merchantability and fitness for a particular
+purpose, to the extent allowed by law. See LICENSE for the full terms.
+
+The GPL covers BYOB material the copyright holder has the right to license.
+Existing notices for third-party software, models and artwork remain in
+effect. Downloaded models and runtimes have their own terms. Model outputs
+and your private data are not relicensed by this notice.
+
+26 December 2026 — Digital 1.2.0 engineering revision. Changes include
+native packaging, startup verification, download safeguards, tool limits,
+public source delivery and operating system checks.
+
+BYOB 1.3.0 adds desktop setup and chat with native WebKit and WebView2 windows.

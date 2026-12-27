@@ -1,4 +1,5 @@
 export type DestinationId =
+  | "byob"
   | "home"
   | "production"
   | "engine-labs"

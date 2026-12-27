@@ -9,6 +9,7 @@ export const fallbackImage = {
 };
 
 export const cameraDestinations: Record<CameraDestination["id"], CameraDestination> = {
+  byob: { id: "byob", label: "BYOB", description: "Bring Your Own Brain", position: [0,0,0], target: [0,0,0], fov: 36 },
   home: {
     id: "home",
     label: "Home",
@@ -60,6 +61,7 @@ export const cameraDestinations: Record<CameraDestination["id"], CameraDestinati
 };
 
 export const galaxyViews: Record<CameraDestination["id"], GalaxyView> = {
+  byob: { yaw: -0.65, pitch: 1.14, zoom: 1.02 },
   home: { yaw: 0.35, pitch: 1.1, zoom: 1 },
   production: { yaw: 1.25, pitch: 0.52, zoom: 1.38 },
   "engine-labs": { yaw: -0.85, pitch: 1.12, zoom: 0.88 },

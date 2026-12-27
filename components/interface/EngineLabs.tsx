@@ -16,6 +16,7 @@ export function EngineLabs() {
       <Kicker text={site.softwareLabels.join(" · ")} />
       <h1>{engineLabs.headline}</h1>
       <p className="lede">{engineLabs.lede}</p>
+      <p><a href="/byob">A gift for you · Get BYOB free ↗</a></p>
       <p>{engineLabs.summary}</p>
       <p className="audience">{engineLabs.audience}</p>
       <p className="first-step">

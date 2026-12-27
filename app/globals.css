@@ -1759,3 +1759,16 @@ button.offer-cta {
     white-space: nowrap;
   }
 }
+
+.byob .panel-tabs { margin:1.4rem 0 1rem; max-width:100%; }
+.byob .panel-tabs button { padding:.55rem clamp(.42rem,2vw,.8rem); }
+.byob .panel-tabs button[aria-pressed=true] { background:var(--glass-strong); color:white; }
+.byob .byob-get { display:flex; align-items:center; justify-content:space-between; padding:.88rem 1.18rem; border-radius:2rem; background:var(--ink);color:var(--panel); text-decoration:none; font-size:.96rem; font-weight:600; }
+.byob .byob-get:hover { background:white; }
+.byob .byob-small,.byob details { font-size:.78rem;color:var(--ink-soft); }
+.byob .byob-small {margin:1rem 0;}
+.byob details {scroll-margin-block: .55rem;}
+.byob summary {cursor:pointer; padding:.72rem 0; color:var(--ink);}
+.byob summary:focus-visible {outline:2px solid currentColor; outline-offset:2px;}
+.byob .byob-links a {display:inline-flex; align-items:center; min-height:2rem; text-decoration:underline; text-underline-offset:.2em;}
+.byob-links {display:flex;gap:.25rem 1rem;flex-wrap:wrap;}

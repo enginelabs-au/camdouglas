@@ -199,7 +199,7 @@ export function startAsciiGalaxy(
   let oldX = 0;
   let oldY = 0;
   let pinch = 0;
-  const ignoreDrag = "a, button, input, textarea, select, label, .star-rating, .site-footer";
+  const ignoreDrag = "a, button, input, textarea, select, label, summary, .star-rating, .site-footer";
 
   const onPointerDown = (e: PointerEvent) => {
     lastPointerAt = performance.now();
@@ -297,6 +297,8 @@ export function startAsciiGalaxy(
   };
 
   const onWheel = (e: WheelEvent) => {
+    const panel = e.target instanceof Element && e.target.closest(".panel");
+    if (panel && panel.scrollHeight > panel.clientHeight) return;
     e.preventDefault();
     // Zooming never pauses the orbit: its speed follows the zoom immediately instead.
     state.targetZoom = clamp(state.targetZoom * Math.exp(-e.deltaY * 0.001), 0.6, 2.5);

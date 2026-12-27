@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { useExperience } from "@/components/experience/ExperienceContext";
+import { Byob } from "./Byob";
 import { About } from "@/components/interface/About";
 import { Contact } from "@/components/interface/Contact";
 import { EngineLabs } from "@/components/interface/EngineLabs";
@@ -114,6 +115,7 @@ export function Overlay() {
         }
         tabIndex={-1}
       >
+        {destination === "byob" ? <Byob /> : null}
         {destination === "home" ? <Home /> : null}
         {destination === "production" ? <Production /> : null}
         {destination === "engine-labs" ? <EngineLabs /> : null}

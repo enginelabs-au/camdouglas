@@ -1,5 +1,16 @@
 import type { NextConfig } from "next";
 
+const downloads = [
+  "byob-windows-1.3.0.exe",
+  "byob-mac-1.3.0.pkg",
+  "byob-linux-1.3.0.deb",
+  "byob-linux-1.3.0.rpm",
+  "byob-source-1.3.0.zip",
+  "byob-linux-1.3.0.deb.asc",
+  "byob-linux-1.3.0.rpm.asc",
+  "byob-public.asc",
+];
+
 const nextConfig: NextConfig = {
   transpilePackages: [],
   agentRules: false,
@@ -11,6 +22,16 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      {
+        source: "/downloads/byob/:path*",
+        headers: [{ key: "X-Content-Type-Options", value: "nosniff" }],
+      },
+      ...downloads.map(filename => ({
+        source: "/downloads/byob/" + filename,
+        headers: [
+          { key: "Content-Disposition", value: 'attachment; filename="' + filename + '"' },
+        ],
+      })),
       {
         source: "/products.tsv",
         headers: [
