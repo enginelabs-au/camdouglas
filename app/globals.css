@@ -1761,8 +1761,23 @@ button.offer-cta {
 }
 
 .byob .panel-tabs { margin:1.4rem 0 1rem; max-width:100%; }
-.byob .panel-tabs button { padding:.55rem clamp(.42rem,2vw,.8rem); }
-.byob .panel-tabs button[aria-pressed=true] { background:var(--glass-strong); color:white; }
+.byob .panel-tabs label {position:relative; flex:auto; text-align:center;}
+.byob .panel-tabs input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer;}
+.byob .panel-tabs span {display:block; padding:.55rem clamp(.42rem,2vw,.8rem); border-radius:999px; font-size:clamp(.7rem,2vw,.78rem); white-space:nowrap; color:var(--ink-soft);}
+.byob .panel-tabs input:checked + span, .byob .panel-tabs label:hover span {background:var(--glass-strong); color:white;}
+.byob .panel-tabs input:focus-visible + span {outline:2px solid white; outline-offset:2px;}
+.byob-installers {display:grid; gap:.55rem; margin-top:1rem;}
+/* All four links work without scripts. Older browsers show the full list. */
+@supports selector(:has(*)) {
+  .byob-installers [data-os], .byob:has(input:checked) .byob-installers p {display:none;}
+  .byob:has(input[value="Mac"]:checked) [data-os="Mac"],
+  .byob:has(input[value="Windows"]:checked) [data-os="Windows"],
+  .byob:has(input[value="Linux DEB"]:checked) [data-os="Linux DEB"],
+  .byob:has(input[value="RPM"]:checked) [data-os="RPM"] {display:block;}
+}
+@supports not selector(:has(*)) {
+  .byob .panel-tabs, .byob-installers p {display:none;}
+}
 .byob .byob-get { display:flex; align-items:center; justify-content:space-between; padding:.88rem 1.18rem; border-radius:2rem; background:var(--ink);color:var(--panel); text-decoration:none; font-size:.96rem; font-weight:600; }
 .byob .byob-get:hover { background:white; }
 .byob .byob-small,.byob details { font-size:.78rem;color:var(--ink-soft); }
