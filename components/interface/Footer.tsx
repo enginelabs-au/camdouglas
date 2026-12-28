@@ -19,7 +19,7 @@ export function Footer() {
           </li>
           {socialLinks.map((link) => (
             <li key={link.id}>
-              <a href={link.href} target="_blank" rel="noreferrer" aria-label={link.label}>
+              <a href={here && link.id === "github" ? "https://github.com/enginelabs-au/byob" : link.href} target="_blank" rel="noreferrer" aria-label={link.label}>
                 <BrandIcon id={link.id} />
                 <span>{link.label}</span>
               </a>

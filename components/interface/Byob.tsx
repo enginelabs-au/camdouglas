@@ -1,8 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { BrandIcon } from "./BrandIcon";
 import { Kicker } from "./Kicker";
 
+const repo = "https://github.com/enginelabs-au/byob";
+const release = repo + "/releases/download/v1.3.0/";
 const base = "/downloads/byob/";
 const installers = [
   { os: "Mac", label: "Mac", file: "byob-mac-1.3.0.pkg" },
@@ -41,7 +44,12 @@ export function Byob() {
     <article className="panel byob">
       <Kicker text="A gift from Cam" />
       <h1>Bring Your Own Brain</h1>
-      <p className="lede">A free desktop AI assistant. Set up in BYOB, then chat offline.</p>
+      <p className="lede">A free desktop AI assistant. Chat offline after setup.</p>
+      <a className="byob-repo" href={repo}>
+        <BrandIcon id="github" />
+        <span>View on GitHub</span>
+        <span aria-hidden="true">↗</span>
+      </a>
       <div className="panel-tabs" role="radiogroup" aria-label="Choose your computer">
         {installers.map(({ os, file }) => (
           <label key={file}>
@@ -51,24 +59,25 @@ export function Byob() {
         ))}
       </div>
       <div className="byob-installers" aria-live="polite">
-        <p>Choose your computer’s operating system.</p>
+        <p>Choose an operating system.</p>
         {installers.map(({ os, label, file }) => (
           <div key={file} data-os={os}>
-            <a className="byob-get" href={base + file} download={file}>
-              <span>Download for {label} · {file.split(".").pop()?.toUpperCase()}</span>
+            <a className="byob-get" href={release + file} title={file}>
+              <span>Download · {label} · {file.split(".").pop()?.toUpperCase()}</span>
               <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
             </a>
           </div>
         ))}
       </div>
-      <p className="byob-small">8 GB RAM · 4 GB free space · Internet for setup</p>
+      <p className="byob-small">8 GB RAM · 4 GB free · Internet for setup</p>
       <details ref={details} onToggle={revealLinks}><summary>Source &amp; verification</summary>
         <p className="byob-small">BYOB 1.3.0 · Campbell John Douglas</p>
+        <p className="byob-small"><a href={repo + "/blob/v1.3.0/docs/setup.md"}>What gets installed</a> · <a href={repo + "/blob/v1.3.0/docs/contents.md"}>File list</a> · <a href={repo + "/blob/v1.3.0/verification/README.md"}>Verify</a></p>
         {target === "Mac" && <p className="byob-small">Signed by Campbell Douglas · Notarised by Apple</p>}
         {target === "Windows" && <p className="byob-small">Requires Microsoft Edge WebView2 Runtime.</p>}
         {(target === "Linux DEB" || target === "RPM") && <p className="byob-small">Install with your package manager to include WebKitGTK.</p>}
         <div className="byob-links">
-          <a href={base+"byob-source-1.3.0.zip"} download>Source code</a>
+          <a href={base+"byob-source-1.3.0.zip"} download>Source ZIP</a>
           <a href={base+"LICENSE.txt"}>GPLv3</a>
           <a href={base+"NOTICE.txt"}>Credits</a>
           <a href={base+"SHA256SUMS.txt"}>SHA-256</a>

@@ -1760,13 +1760,30 @@ button.offer-cta {
   }
 }
 
-.byob .panel-tabs { margin:1.4rem 0 1rem; max-width:100%; }
+.byob .byob-repo {
+  display:flex;
+  align-items:center;
+  gap:.72rem;
+  padding:.87rem 1.14rem;
+  border-radius:2rem;
+  background:var(--ink);
+  color:var(--panel);
+  text-decoration:none;
+  font-size:.96rem;
+  font-weight:600;
+}
+.byob .byob-repo:hover {background:white;}
+.byob-repo svg {width:1.28rem; height:1.28rem; fill:currentColor;}
+.byob-repo span:last-child {margin-left:auto; font-size:1.1rem;}
+.byob .panel-tabs {margin:1.15rem 0 .65rem; max-width:100%;}
+.byob .byob-small a {text-underline-offset:.22em;}
+.byob .byob-small a:hover {color:white;}
 .byob .panel-tabs label {position:relative; flex:auto; text-align:center;}
 .byob .panel-tabs input {position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer;}
 .byob .panel-tabs span {display:block; padding:.55rem clamp(.42rem,2vw,.8rem); border-radius:999px; font-size:clamp(.7rem,2vw,.78rem); white-space:nowrap; color:var(--ink-soft);}
 .byob .panel-tabs input:checked + span, .byob .panel-tabs label:hover span {background:var(--glass-strong); color:white;}
 .byob .panel-tabs input:focus-visible + span {outline:2px solid white; outline-offset:2px;}
-.byob-installers {display:grid; gap:.55rem; margin-top:1rem;}
+.byob-installers {display:grid; gap:.55rem;}
 /* All four links work without scripts. Older browsers show the full list. */
 @supports selector(:has(*)) {
   .byob-installers [data-os], .byob:has(input:checked) .byob-installers p {display:none;}
@@ -1778,8 +1795,22 @@ button.offer-cta {
 @supports not selector(:has(*)) {
   .byob .panel-tabs, .byob-installers p {display:none;}
 }
-.byob .byob-get { display:flex; align-items:center; justify-content:space-between; padding:.88rem 1.18rem; border-radius:2rem; background:var(--ink);color:var(--panel); text-decoration:none; font-size:.96rem; font-weight:600; }
-.byob .byob-get:hover { background:white; }
+.byob .byob-get {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.4rem;
+  padding:.86rem 1.14rem;
+  border:1px solid var(--line);
+  border-radius:2rem;
+  background:rgba(255,255,255,.06);
+  color:var(--ink);
+  text-decoration:none;
+  font-size:clamp(.8rem,2vw,.92rem);
+  font-weight:600;
+}
+.byob .byob-get:hover {background:var(--glass-strong);border-color:var(--ink-soft);}
+.byob-get svg {flex:none;}
 .byob .byob-small,.byob details { font-size:.78rem;color:var(--ink-soft); }
 .byob .byob-small {margin:1rem 0;}
 .byob details {scroll-margin-block: .55rem;}
