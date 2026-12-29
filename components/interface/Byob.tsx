@@ -5,14 +5,15 @@ import { BrandIcon } from "./BrandIcon";
 import { Kicker } from "./Kicker";
 
 const repo = "https://github.com/enginelabs-au/byob";
-const versionFor = (os: Target) => os === "Windows" ? "1.3.0" : "1.3.1";
-const release = (os: Target) => repo + `/releases/download/v${versionFor(os)}/`;
+const version = "1.3.1";
+const release = repo + `/releases/download/v${version}/`;
+const docs = repo + "/blob/6369f21071c7244870798321d7cf03ee1e6147d8/";
 const base = "/downloads/byob/";
 const installers = [
-  { os: "Mac", label: "Mac", file: "byob-mac-1.3.1.pkg" },
-  { os: "Windows", label: "Windows", file: "byob-windows-1.3.0.exe" },
-  { os: "Linux DEB", label: "Debian or Ubuntu", file: "byob-linux-1.3.1.deb" },
-  { os: "RPM", label: "Fedora", file: "byob-linux-1.3.1.rpm" },
+  { os: "Mac", label: "Mac", file: `byob-mac-${version}.pkg` },
+  { os: "Windows", label: "Windows", file: `byob-windows-${version}.exe` },
+  { os: "Linux DEB", label: "Debian or Ubuntu", file: `byob-linux-${version}.deb` },
+  { os: "RPM", label: "Fedora", file: `byob-linux-${version}.rpm` },
 ] as const;
 type Target = typeof installers[number]["os"];
 
@@ -39,7 +40,6 @@ export function Byob() {
   const detected = useSyncExternalStore(subscribe, detectOS, serverOS);
   const [chosen, select] = useState<Target | null>(null);
   const target = chosen ?? detected;
-  const versions = target ? [versionFor(target)] : [versionFor("Mac"), versionFor("Windows")];
   useEffect(revealLinks, [target]);
 
   return (
@@ -64,7 +64,7 @@ export function Byob() {
         <p>Choose an operating system.</p>
         {installers.map(({ os, label, file }) => (
           <div key={file} data-os={os}>
-            <a className="byob-get" href={release(os) + file} title={file}>
+            <a className="byob-get" href={release + file} title={file}>
               <span>Download · {label} · {file.split(".").pop()?.toUpperCase()}</span>
               <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
             </a>
@@ -73,30 +73,20 @@ export function Byob() {
       </div>
       <p className="byob-small">8 GB RAM · 4 GB free · Internet for setup</p>
       <details ref={details} onToggle={revealLinks}><summary>Source &amp; verification</summary>
-        {versions.map(version => {
-          const docs = repo + `/blob/v${version}/`;
-          const windows = version === versionFor("Windows");
-          return (
-            <div key={version} className={windows ? "proof-windows" : "proof-current"}>
-              <p className="byob-small">BYOB {version} · Campbell John Douglas</p>
-              <p className="byob-small"><a href={docs + "docs/setup.md"}>What gets installed</a> · <a href={docs + "docs/contents.md"}>File list</a> · <a href={docs + "verification/README.md"}>Verify</a></p>
-              {target === "Mac" && <p className="byob-small">Signed by Campbell Douglas · Notarised by Apple</p>}
-              {windows && <p className="byob-small">Windows requires Microsoft Edge WebView2 Runtime.</p>}
-              {(target === "Linux DEB" || target === "RPM") && <p className="byob-small">Install with your package manager to include WebKitGTK.</p>}
-              <div className="byob-links">
-                <a href={base+`byob-source-${version}.zip`} download>Source ZIP</a>
-                <a href={base+"LICENSE.txt"}>GPLv3</a>
-                <a href={base+"NOTICE.txt"}>Credits</a>
-                <a href={base+"SHA256SUMS.txt"}>SHA-256</a>
-                {!windows && <>
-                  <a href={base+"byob-linux-1.3.1.deb.asc"} download>DEB signature</a>
-                  <a href={base+"byob-linux-1.3.1.rpm.asc"} download>RPM signature</a>
-                  <a href={base+"byob-public.asc"} download>Linux public key</a>
-                </>}
-              </div>
-            </div>
-          );
-        })}
+        <p className="byob-small">BYOB {version} · Campbell John Douglas</p>
+        <p className="byob-small"><a href={docs + "docs/setup.md"}>What gets installed</a> · <a href={docs + "docs/contents.md"}>File list</a> · <a href={docs + "verification/README.md"}>Verify</a></p>
+        {target === "Mac" && <p className="byob-small">Signed by Campbell Douglas · Notarised by Apple</p>}
+        {target === "Windows" && <p className="byob-small">Signed by Campbell John Douglas · Requires Microsoft Edge WebView2 Runtime.</p>}
+        {(target === "Linux DEB" || target === "RPM") && <p className="byob-small">Install with your package manager to include WebKitGTK.</p>}
+        <div className="byob-links">
+          <a href={base+`byob-source-${version}.zip`} download>Source ZIP</a>
+          <a href={base+"LICENSE.txt"}>GPLv3</a>
+          <a href={base+"NOTICE.txt"}>Credits</a>
+          <a href={base+"SHA256SUMS.txt"}>SHA-256</a>
+          <a href={base+`byob-linux-${version}.deb.asc`} download>DEB signature</a>
+          <a href={base+`byob-linux-${version}.rpm.asc`} download>RPM signature</a>
+          <a href={base+"byob-public.asc"} download>Linux public key</a>
+        </div>
       </details>
     </article>
   );

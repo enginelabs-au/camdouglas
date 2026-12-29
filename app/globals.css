@@ -1786,9 +1786,7 @@ button.offer-cta {
 .byob-installers {display:grid; gap:.55rem;}
 /* All four links work without scripts. Older browsers show the full list. */
 @supports selector(:has(*)) {
-  .byob-installers [data-os], .byob:has(input:checked) .byob-installers p,
-  .byob:has(input[value="Windows"]:checked) .proof-current,
-  .byob:not(:has(input[value="Windows"]:checked)) .proof-windows {display:none;}
+  .byob-installers [data-os], .byob:has(input:checked) .byob-installers p {display:none;}
   .byob:has(input[value="Mac"]:checked) [data-os="Mac"],
   .byob:has(input[value="Windows"]:checked) [data-os="Windows"],
   .byob:has(input[value="Linux DEB"]:checked) [data-os="Linux DEB"],

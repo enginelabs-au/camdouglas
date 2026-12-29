@@ -8,6 +8,7 @@ const downloads = [
   "byob-source-1.3.0.zip",
   "byob-linux-1.3.0.deb.asc",
   "byob-linux-1.3.0.rpm.asc",
+  "byob-windows-1.3.1.exe",
   "byob-mac-1.3.1.pkg",
   "byob-linux-1.3.1.deb",
   "byob-linux-1.3.1.rpm",
